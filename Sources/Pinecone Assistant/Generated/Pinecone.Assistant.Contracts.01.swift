@@ -260,6 +260,8 @@ extension PineconeAssistantContracts.API.Files.Request.Upload {
         parts["file"] = [file]
         return parts
     }
+
+    public static var contentTypes: [String: String] { ["metadata": "application/json"] }
 }
 
 extension PineconeAssistantContracts.API.Files.Request.Upload {
@@ -312,6 +314,8 @@ extension PineconeAssistantContracts.API.Files.Request.Replace {
         parts["file"] = [file]
         return parts
     }
+
+    public static var contentTypes: [String: String] { ["metadata": "application/json"] }
 }
 
 extension PineconeAssistantContracts.API.Files.Request.Replace {
