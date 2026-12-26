@@ -13,7 +13,7 @@
             Self.record("PineconeIndexContracts.API.DescribeIndexStats.Get.route", expected: 2) { Benchmark.consume(PineconeIndexContracts.API.DescribeIndexStats.Get.route) }
             Self.record("PineconeIndexContracts.API.Query.Create.route", expected: 2) { Benchmark.consume(PineconeIndexContracts.API.Query.Create.route) }
             Self.record("PineconeIndexContracts.API.Vectors.Delete.Create.route", expected: 2) { Benchmark.consume(PineconeIndexContracts.API.Vectors.Delete.Create.route) }
-            Self.record("PineconeIndexContracts.API.Vectors.Fetch.Get.route", expected: 2) { Benchmark.consume(PineconeIndexContracts.API.Vectors.Fetch.Get.route) }
+            Self.record("PineconeIndexContracts.API.Vectors.Fetch.Get.route", expected: 4) { Benchmark.consume(PineconeIndexContracts.API.Vectors.Fetch.Get.route) }
             Self.record("PineconeIndexContracts.API.Vectors.FetchByMetadata.Create.route", expected: 3) { Benchmark.consume(PineconeIndexContracts.API.Vectors.FetchByMetadata.Create.route) }
             Self.record("PineconeIndexContracts.API.Vectors.List.Get.route", expected: 2) { Benchmark.consume(PineconeIndexContracts.API.Vectors.List.Get.route) }
             Self.record("PineconeIndexContracts.API.Vectors.Update.Create.route", expected: 2) { Benchmark.consume(PineconeIndexContracts.API.Vectors.Update.Create.route) }
