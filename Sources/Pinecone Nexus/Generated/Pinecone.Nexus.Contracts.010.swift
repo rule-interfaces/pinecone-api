@@ -10,7 +10,7 @@ extension PineconeNexusContracts.API.Contexts {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Manifest: Manifest.Interface, Sendable {
         public protocol Interface {
-            func get(slug: String) async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.NullableManifest
+            func get(slug: String) async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.NullableManifest?
         }
     }
 }

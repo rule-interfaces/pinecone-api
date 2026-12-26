@@ -12,5 +12,5 @@ extension Pinecone.Nexus.Path.Context {
 }
 
 extension Pinecone.Nexus.Path.Context.Manifest {
-    public func get() async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.NullableManifest { try await self.contract.contexts.manifest.get(slug: self.slug) }
+    public func get() async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.NullableManifest? { try await self.contract.contexts.manifest.get(slug: self.slug) }
 }

@@ -47,10 +47,10 @@ extension PineconeNexusContracts.API.Queries.Events {
 
 extension PineconeNexusContracts.API.Queries.Events.Request {
     public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
-        public var lastEventID: String?
+        public var lastEventId: String?
 
-        public init(lastEventID: String? = nil) {
-            self.lastEventID = lastEventID
+        public init(lastEventId: String? = nil) {
+            self.lastEventId = lastEventId
         }
     }
 }
@@ -61,10 +61,10 @@ extension PineconeNexusContracts.API.Queries.Events.Request.GetHeaders {
     public static var prefixes: [String] { [] }
 
     public init(values: Values, prefixed: [String: [String: String]]) {
-        self.init(lastEventID: values.lastEventID)
+        self.init(lastEventId: values.lastEventId)
     }
 
-    public var values: Values { .init(lastEventID: lastEventID) }
+    public var values: Values { .init(lastEventId: lastEventId) }
 
     public var prefixed: [String: [String: String]] { [:] }
 }
@@ -73,10 +73,10 @@ extension PineconeNexusContracts.API.Queries.Events.Request.GetHeaders {
     @Form(keys: .snake, arrays: .repeated)
     public struct Values: Hashable, Sendable, Form.Coded {
         @Named("Last-Event-ID")
-        public var lastEventID: String?
+        public var lastEventId: String?
 
-        public init(lastEventID: String? = nil) {
-            self.lastEventID = lastEventID
+        public init(lastEventId: String? = nil) {
+            self.lastEventId = lastEventId
         }
     }
 }
