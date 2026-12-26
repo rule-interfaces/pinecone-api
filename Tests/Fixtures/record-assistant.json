@@ -1,0 +1,113 @@
+{
+  "calls": {
+    "DELETE /files/{assistant_name}/{assistant_file_id}": "assistantFile(_:_:).delete",
+    "GET /files/{assistant_name}": "files(_:).list",
+    "GET /files/{assistant_name}/{assistant_file_id}": "assistantFile(_:_:).get",
+    "GET /operations/{assistant_name}": "operations(_:).list",
+    "GET /operations/{assistant_name}/{operation_id}": "operation(_:_:).get",
+    "POST /chat/{assistant_name}": "chat(_:).create",
+    "POST /chat/{assistant_name} (stream)": "chat(_:).createStream",
+    "POST /chat/{assistant_name}/chat/completions": "chat(_:).chat.completions.create",
+    "POST /chat/{assistant_name}/chat/completions (stream)": "chat(_:).chat.completions.createStream",
+    "POST /chat/{assistant_name}/context": "chat(_:).context",
+    "POST /files/{assistant_name}": "files(_:).upload",
+    "PUT /files/{assistant_name}/{assistant_file_id}": "assistantFile(_:_:).replace"
+  },
+  "cases": {
+    "Pinecone.Assistant.MultiModalContentBlocksModel": {
+      "MultiModalContentImageBlockModel": "multiModalContentImageBlockModel",
+      "MultiModalContentTextBlockModel": "multiModalContentTextBlockModel"
+    },
+    "Pinecone.Assistant.SnippetModel": {
+      "MultiModalSnippetModel": "multiModalSnippetModel",
+      "TextSnippetModel": "textSnippetModel"
+    },
+    "Pinecone.Assistant.StreamChatChunkModel": {
+      "CitationChunkModel": "citationChunkModel",
+      "ContentChunkModel": "contentChunkModel",
+      "MessageEndModel": "messageEndModel",
+      "MessageStartModel": "messageStartModel"
+    },
+    "Pinecone.Assistant.TypedReferenceModel": {
+      "DocxReferenceModel": "docxReferenceModel",
+      "JsonReferenceModel": "jsonReferenceModel",
+      "MarkdownReferenceModel": "markdownReferenceModel",
+      "PdfReferenceModel": "pdfReferenceModel",
+      "TextReferenceModel": "textReferenceModel"
+    }
+  },
+  "nested": [
+    "Pinecone.Assistant.API.Chat.Chat.Completions.Request.Create",
+    "Pinecone.Assistant.API.Chat.Request.Context",
+    "Pinecone.Assistant.API.Chat.Request.Create",
+    "Pinecone.Assistant.API.Files.Reply.DeleteHeaders",
+    "Pinecone.Assistant.API.Files.Reply.DeleteHeaders.Values",
+    "Pinecone.Assistant.API.Files.Reply.ReplaceHeaders",
+    "Pinecone.Assistant.API.Files.Reply.ReplaceHeaders.Values",
+    "Pinecone.Assistant.API.Files.Reply.UploadHeaders",
+    "Pinecone.Assistant.API.Files.Reply.UploadHeaders.Values",
+    "Pinecone.Assistant.API.Files.Request.GetQuery",
+    "Pinecone.Assistant.API.Files.Request.ListQuery",
+    "Pinecone.Assistant.API.Files.Request.Replace",
+    "Pinecone.Assistant.API.Files.Request.Replace.Values",
+    "Pinecone.Assistant.API.Files.Request.ReplaceQuery",
+    "Pinecone.Assistant.API.Files.Request.Upload",
+    "Pinecone.Assistant.API.Files.Request.Upload.Values",
+    "Pinecone.Assistant.API.Files.Request.UploadQuery",
+    "Pinecone.Assistant.API.Operations.Request.ListQuery",
+    "Pinecone.Assistant.ChoiceChunkModel.Delta",
+    "Pinecone.Assistant.ContentChunkModel.Delta"
+  ],
+  "operations": {
+    "DELETE /files/{assistant_name}/{assistant_file_id}": "files.delete(assistantName:assistantFileId:)",
+    "GET /files/{assistant_name}": "files.list(assistantName:_:)",
+    "GET /files/{assistant_name}/{assistant_file_id}": "files.get(assistantName:assistantFileId:_:)",
+    "GET /operations/{assistant_name}": "operations.list(assistantName:_:)",
+    "GET /operations/{assistant_name}/{operation_id}": "operations.get(assistantName:operationId:)",
+    "POST /chat/{assistant_name}": "chat.create(assistantName:_:)",
+    "POST /chat/{assistant_name} (stream)": "chat.createStream(assistantName:_:)",
+    "POST /chat/{assistant_name}/chat/completions": "chat.chat.completions.create(assistantName:_:)",
+    "POST /chat/{assistant_name}/chat/completions (stream)": "chat.chat.completions.createStream(assistantName:_:)",
+    "POST /chat/{assistant_name}/context": "chat.context(assistantName:_:)",
+    "POST /files/{assistant_name}": "files.upload(assistantName:_:_:)",
+    "PUT /files/{assistant_name}/{assistant_file_id}": "files.replace(assistantName:assistantFileId:_:_:)"
+  },
+  "types": {
+    "AssistantFileModel": "AssistantFileModel",
+    "ChatCompletionModel": "ChatCompletionModel",
+    "ChatModel": "ChatModel",
+    "ChoiceChunkModel": "ChoiceChunkModel",
+    "ChoiceModel": "ChoiceModel",
+    "CitationChunkModel": "CitationChunkModel",
+    "CitationModel": "CitationModel",
+    "ContentChunkModel": "ContentChunkModel",
+    "ContentFilterResults": "ContentFilterResults",
+    "ContextModel": "ContextModel",
+    "ContextOptionsModel": "ContextOptionsModel",
+    "DocxReferenceModel": "DocxReferenceModel",
+    "HighlightModel": "HighlightModel",
+    "ImageModel": "ImageModel",
+    "JsonReferenceModel": "JsonReferenceModel",
+    "ListFilesResult": "ListFilesResult",
+    "MarkdownReferenceModel": "MarkdownReferenceModel",
+    "MessageEndModel": "MessageEndModel",
+    "MessageModel": "MessageModel",
+    "MessageStartModel": "MessageStartModel",
+    "MultiModalContentBlocksModel": "MultiModalContentBlocksModel",
+    "MultiModalContentImageBlockModel": "MultiModalContentImageBlockModel",
+    "MultiModalContentTextBlockModel": "MultiModalContentTextBlockModel",
+    "MultiModalSnippetModel": "MultiModalSnippetModel",
+    "OperationList": "OperationList",
+    "OperationModel": "OperationModel",
+    "PaginationResponse": "PaginationResponse",
+    "PdfReferenceModel": "PdfReferenceModel",
+    "ReferenceModel": "ReferenceModel",
+    "SnippetModel": "SnippetModel",
+    "StreamChatChunkModel": "StreamChatChunkModel",
+    "StreamChatCompletionChunkModel": "StreamChatCompletionChunkModel",
+    "TextReferenceModel": "TextReferenceModel",
+    "TextSnippetModel": "TextSnippetModel",
+    "TypedReferenceModel": "TypedReferenceModel",
+    "UsageModel": "UsageModel"
+  }
+}

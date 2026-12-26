@@ -1,0 +1,11 @@
+{
+  "namespace": "Pinecone.Index",
+  "module": "Pinecone Index",
+  "omitted": [
+    "X-Pinecone-Api-Version"
+  ],
+  "operations": {
+    "GET /bulk/imports": "list",
+    "POST /describe_index_stats": "get"
+  }
+}

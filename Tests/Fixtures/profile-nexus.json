@@ -1,0 +1,39 @@
+{
+  "namespace": "Pinecone.Nexus",
+  "module": "Pinecone Nexus",
+  "omitted": [
+    "X-Pinecone-Api-Version"
+  ],
+  "streams": {
+    "POST /query": {
+      "end": {
+        "object": "query"
+      }
+    },
+    "GET /queries/{id}/events": {
+      "end": {
+        "object": "query"
+      }
+    }
+  },
+  "operations": {
+    "GET /contexts/{slug}/source/list": "list",
+    "GET /contexts/{slug}/knowledge/list": "list",
+    "GET /sessions": "list",
+    "GET /tasks": "list",
+    "GET /models": "list",
+    "GET /manifest/templates": "list",
+    "GET /tasks/{id}/files/list": "list",
+    "GET /contexts/{slug}/source/list/{path}": "list",
+    "GET /contexts/{slug}/knowledge/list/{path}": "list",
+    "GET /tasks/{id}/files/list/{path}": "list",
+    "POST /connectors/keys/{provider}": "create"
+  },
+  "steps": {
+    "/tasks/{id}": "task",
+    "/contexts/{slug}": "context",
+    "/sessions/{id}": "session",
+    "/connectors/{id}": "connector",
+    "/contexts/{slug}/source-metadata/{path}": "sourceMetadata"
+  }
+}

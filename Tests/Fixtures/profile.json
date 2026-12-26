@@ -1,0 +1,83 @@
+{
+  "namespace": "Pinecone",
+  "module": "Pinecone",
+  "also": [
+    "Tests/Fixtures/admin_2026-10.oas.yaml",
+    "Tests/Fixtures/assistant_control_2026-10.oas.yaml",
+    "Tests/Fixtures/db_metrics_2026-10.oas.yaml",
+    "Tests/Fixtures/inference_2026-10.oas.yaml",
+    "Tests/Fixtures/nexus_control_2026-10.oas.yaml",
+    "Tests/Fixtures/oauth_2026-10.oas.yaml"
+  ],
+  "renames": {
+    "Tests/Fixtures/admin_2026-10.oas.yaml": {
+      "PaginationResponse": "AdminPaginationResponse"
+    },
+    "Tests/Fixtures/oauth_2026-10.oas.yaml": {
+      "ErrorResponse": "OAuthErrorResponse"
+    },
+    "Tests/Fixtures/db_metrics_2026-10.oas.yaml": {
+      "ErrorResponse": "MetricsErrorResponse"
+    },
+    "Tests/Fixtures/nexus_control_2026-10.oas.yaml": {
+      "ErrorResponse": "WorkspaceErrorResponse"
+    }
+  },
+  "types": {
+    "Assistant": "AssistantModel"
+  },
+  "omitted": [
+    "X-Pinecone-Api-Version"
+  ],
+  "corrections": {
+    "paths": {
+      "/assistants": {
+        "servers": [
+          {
+            "url": "https://api.pinecone.io/assistant"
+          }
+        ]
+      },
+      "/assistants/{assistant_name}": {
+        "servers": [
+          {
+            "url": "https://api.pinecone.io/assistant"
+          }
+        ]
+      },
+      "/oauth/token": {
+        "servers": [
+          {
+            "url": "https://login.pinecone.io"
+          }
+        ]
+      }
+    }
+  },
+  "operations": {
+    "GET /admin/cost-usage-exports": "list",
+    "GET /admin/invites": "list",
+    "GET /admin/organizations": "list",
+    "GET /admin/projects": "list",
+    "GET /admin/projects/{project_id}/api-keys": "list",
+    "GET /admin/role-bindings": "list",
+    "GET /admin/service-accounts": "list",
+    "GET /admin/users": "list",
+    "GET /assistants": "list",
+    "GET /backups": "list",
+    "GET /backup-schedules/{schedule_id}/history": "list",
+    "GET /collections": "list",
+    "GET /conversion-jobs": "list",
+    "GET /indexes": "list",
+    "GET /indexes/{index_name}/backup-schedules": "list",
+    "GET /indexes/{index_name}/backups": "list",
+    "GET /models": "list",
+    "GET /restore-jobs": "list",
+    "GET /workspaces": "list"
+  },
+  "steps": {
+    "/conversion-jobs/{job_id}": "conversionJob",
+    "/restore-jobs/{job_id}": "restoreJob",
+    "/backup-schedules/{schedule_id}": "backupSchedule"
+  }
+}

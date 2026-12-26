@@ -1,0 +1,19 @@
+{
+  "calls": {
+    "POST /evaluation/metrics/alignment": "evaluation.metrics.alignment.create"
+  },
+  "nested": [
+    "Pinecone.Evaluation.API.Evaluation.Metrics.Alignment.Request.Create"
+  ],
+  "operations": {
+    "POST /evaluation/metrics/alignment": "evaluation.metrics.alignment.create(_:)"
+  },
+  "types": {
+    "AlignmentResponse": "AlignmentResponse",
+    "EvaluatedFact": "EvaluatedFact",
+    "Fact": "Fact",
+    "Metrics": "Metrics",
+    "Reasoning": "Reasoning",
+    "TokenCounts": "TokenCounts"
+  }
+}

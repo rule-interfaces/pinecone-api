@@ -1,0 +1,23 @@
+{
+  "namespace": "Pinecone.Assistant",
+  "module": "Pinecone Assistant",
+  "omitted": [
+    "X-Pinecone-Api-Version"
+  ],
+  "streams": {
+    "POST /chat/{assistant_name}": {
+      "end": {
+        "type": "message_end"
+      }
+    },
+    "POST /chat/{assistant_name}/chat/completions": {
+      "end": "[DONE]"
+    }
+  },
+  "operations": {
+    "POST /chat/{assistant_name}": "create",
+    "POST /files/{assistant_name}": "upload",
+    "GET /files/{assistant_name}": "list",
+    "GET /operations/{assistant_name}": "list"
+  }
+}

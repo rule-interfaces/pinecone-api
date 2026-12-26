@@ -1,0 +1,7 @@
+{
+  "namespace": "Pinecone.Evaluation",
+  "module": "Pinecone Evaluation",
+  "omitted": [
+    "X-Pinecone-Api-Version"
+  ]
+}
