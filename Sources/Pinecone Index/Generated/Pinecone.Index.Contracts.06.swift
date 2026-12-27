@@ -25,7 +25,7 @@ extension PineconeIndexContracts.API.Vectors.Fetch.Get: HTTP.Operation {
     public static var route: HTTP.Route<Input> {
         .get
         "vectors/fetch"
-        HTTP.Query.form(PineconeIndexContracts.API.Vectors.Fetch.Request.GetQuery.self).atLeast(1, "ids") { $0.ids.count }
+        HTTP.Query.form(PineconeIndexContracts.API.Vectors.Fetch.Request.GetQuery.self).minimum(1, "ids") { $0.ids.count }
     }
 }
 
