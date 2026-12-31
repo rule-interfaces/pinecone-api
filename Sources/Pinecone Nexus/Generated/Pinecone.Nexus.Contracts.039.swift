@@ -44,7 +44,7 @@ extension PineconeNexusContracts.API.Tasks.Files.Read {
 }
 
 extension PineconeNexusContracts.API.Tasks.Files.Read.Reply {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var xNexusFileSize: Int64?
         public var xNexusStale: String?
 

@@ -46,7 +46,7 @@ extension PineconeNexusContracts.API.Queries.Events {
 }
 
 extension PineconeNexusContracts.API.Queries.Events.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var lastEventId: String?
 
         public init(lastEventId: String? = nil) {

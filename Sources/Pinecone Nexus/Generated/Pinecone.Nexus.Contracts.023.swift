@@ -69,7 +69,7 @@ extension PineconeNexusContracts.API.Contexts.SourceMetadata {
 }
 
 extension PineconeNexusContracts.API.Contexts.SourceMetadata.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {

@@ -218,7 +218,7 @@ extension PineconeAssistantContracts.API.Files {
 }
 
 extension PineconeAssistantContracts.API.Files.Reply {
-    public struct UploadHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct UploadHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {
@@ -228,7 +228,7 @@ extension PineconeAssistantContracts.API.Files.Reply {
 }
 
 extension PineconeAssistantContracts.API.Files.Reply {
-    public struct ReplaceHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct ReplaceHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {
@@ -238,7 +238,7 @@ extension PineconeAssistantContracts.API.Files.Reply {
 }
 
 extension PineconeAssistantContracts.API.Files.Reply {
-    public struct DeleteHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct DeleteHeaders: Hashable, HTTP.Header.Record {
         public var location: String?
 
         public init(location: String? = nil) {
