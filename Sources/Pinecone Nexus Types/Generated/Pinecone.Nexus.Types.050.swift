@@ -3,28 +3,15 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ChunksConfig: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-        public var embeddingModel: String?
-        public var chunking: Pinecone.Nexus.ChunkingConfig?
-        public var keyword: Pinecone.Nexus.ChunksConfig.Keyword?
+    public struct QueryComparisonMember: Hashable, Sendable, JSON.Coded {
+        public var workflow: String?
+        public var queryId: String?
+        public var model: String?
 
-        public init(enabled: Bool? = nil, embeddingModel: String? = nil, chunking: Pinecone.Nexus.ChunkingConfig? = nil, keyword: Pinecone.Nexus.ChunksConfig.Keyword? = nil) {
-            self.enabled = enabled
-            self.embeddingModel = embeddingModel
-            self.chunking = chunking
-            self.keyword = keyword
-        }
-    }
-}
-
-extension Pinecone.Nexus.ChunksConfig {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Keyword: Hashable, Sendable, JSON.Coded {
-        public var enabled: Bool?
-
-        public init(enabled: Bool? = nil) {
-            self.enabled = enabled
+        public init(workflow: String? = nil, queryId: String? = nil, model: String? = nil) {
+            self.workflow = workflow
+            self.queryId = queryId
+            self.model = model
         }
     }
 }

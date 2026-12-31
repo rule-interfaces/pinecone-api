@@ -3,28 +3,15 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ProfileInput: Hashable, Sendable, JSON.Coded {
-        public var manifest: Pinecone.Nexus.ProfileInput.Manifest
-        public var trigger: String
+    public struct GroomInput: Hashable, Sendable, JSON.Coded {
+        public var budget: Int64?
+        public var groomTimeoutSeconds: Int64?
+        public var models: [String]?
 
-        public init(manifest: Pinecone.Nexus.ProfileInput.Manifest, trigger: String) {
-            self.manifest = manifest
-            self.trigger = trigger
-        }
-    }
-}
-
-extension Pinecone.Nexus.ProfileInput {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Manifest: Hashable, Sendable, JSON.Coded {
-        public var curate: Pinecone.Nexus.CurateManifest?
-        public var optimize: Pinecone.Nexus.OptimizeManifest?
-        public var search: Pinecone.Nexus.SearchManifest?
-
-        public init(curate: Pinecone.Nexus.CurateManifest? = nil, optimize: Pinecone.Nexus.OptimizeManifest? = nil, search: Pinecone.Nexus.SearchManifest? = nil) {
-            self.curate = curate
-            self.optimize = optimize
-            self.search = search
+        public init(budget: Int64? = nil, groomTimeoutSeconds: Int64? = nil, models: [String]? = nil) {
+            self.budget = budget
+            self.groomTimeoutSeconds = groomTimeoutSeconds
+            self.models = models
         }
     }
 }

@@ -59,10 +59,7 @@ extension Pinecone.Nexus.Path.Context {
         try await self.contract.contexts.explore(slug: self.slug, PineconeNexusContracts.API.Contexts.Request.Explore(guide: guide, pineconeApiKey: pineconeApiKey))
     }
 
-    public func profile(
-        manifest: PineconeNexusContracts.API.Contexts.Request.Profile.Manifest? = nil,
-        pineconeApiKey: String? = nil
-    ) async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.WorkflowTriggerResponse {
+    public func profile(manifest: Pinecone.Nexus.Manifest? = nil, pineconeApiKey: String? = nil) async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.WorkflowTriggerResponse {
         try await self.contract.contexts.profile(slug: self.slug, PineconeNexusContracts.API.Contexts.Request.Profile(manifest: manifest, pineconeApiKey: pineconeApiKey))
     }
 

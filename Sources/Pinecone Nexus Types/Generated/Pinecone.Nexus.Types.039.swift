@@ -3,13 +3,17 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct DeletedTaskFile: Hashable, Sendable, JSON.Coded {
-        public var deleted: Bool
-        public var path: String?
+    public struct ConnectorItem: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var name: String
+        public var type: String
+        public var size: Int64?
 
-        public init(deleted: Bool, path: String? = nil) {
-            self.deleted = deleted
-            self.path = path
+        public init(id: String, name: String, type: String, size: Int64? = nil) {
+            self.id = id
+            self.name = name
+            self.type = type
+            self.size = size
         }
     }
 }

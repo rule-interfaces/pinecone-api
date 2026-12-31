@@ -3,15 +3,21 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GroomInput: Hashable, Sendable, JSON.Coded {
-        public var budget: Int64?
-        public var groomTimeoutSeconds: Int64?
-        public var models: [String]?
+    public struct SearchCcTurnCompletedOutput: Hashable, Sendable, JSON.Coded {
+        public var status: String
+        public var queryId: String
+        public var answer: String
+        public var citations: [String]
+        public var latencyMs: Int64
+        public var steps: Int64
 
-        public init(budget: Int64? = nil, groomTimeoutSeconds: Int64? = nil, models: [String]? = nil) {
-            self.budget = budget
-            self.groomTimeoutSeconds = groomTimeoutSeconds
-            self.models = models
+        public init(status: String, queryId: String, answer: String, citations: [String], latencyMs: Int64, steps: Int64) {
+            self.status = status
+            self.queryId = queryId
+            self.answer = answer
+            self.citations = citations
+            self.latencyMs = latencyMs
+            self.steps = steps
         }
     }
 }

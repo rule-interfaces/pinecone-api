@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Pinecone {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct IncompatibleBackup: Hashable, Sendable, JSON.Coded {
         public var backupId: String
         public var message: String

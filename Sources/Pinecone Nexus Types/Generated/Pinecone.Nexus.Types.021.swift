@@ -24,7 +24,7 @@ extension Pinecone.Nexus {
         public var workspace: String?
         public var description: String?
         public var guide: String?
-        public var manifest: Pinecone.Nexus.ContextResponse.Manifest?
+        public var manifest: Pinecone.Nexus.Manifest?
         public var semanticIndex: String?
         public var keywordIndex: String?
         public var optimizeTaskId: String?
@@ -42,8 +42,9 @@ extension Pinecone.Nexus {
         public var groomTaskId: String?
         public var groomArtifactCount: Int64?
         public var lastGroomedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
-        public var stats: Pinecone.Nexus.ContextResponse.Stats?
+        public var stats: Pinecone.Nexus.ContextStats?
 
+        @inline(never)
         public init(
             id: String,
             slug: String,
@@ -62,7 +63,7 @@ extension Pinecone.Nexus {
             workspace: String? = nil,
             description: String? = nil,
             guide: String? = nil,
-            manifest: Pinecone.Nexus.ContextResponse.Manifest? = nil,
+            manifest: Pinecone.Nexus.Manifest? = nil,
             semanticIndex: String? = nil,
             keywordIndex: String? = nil,
             optimizeTaskId: String? = nil,
@@ -80,7 +81,7 @@ extension Pinecone.Nexus {
             groomTaskId: String? = nil,
             groomArtifactCount: Int64? = nil,
             lastGroomedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
-            stats: Pinecone.Nexus.ContextResponse.Stats? = nil
+            stats: Pinecone.Nexus.ContextStats? = nil
         ) {
             self.id = id
             self.slug = slug
@@ -118,44 +119,6 @@ extension Pinecone.Nexus {
             self.groomArtifactCount = groomArtifactCount
             self.lastGroomedAt = lastGroomedAt
             self.stats = stats
-        }
-    }
-}
-
-extension Pinecone.Nexus.ContextResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Manifest: Hashable, Sendable, JSON.Coded {
-        public var curate: Pinecone.Nexus.CurateManifest?
-        public var optimize: Pinecone.Nexus.OptimizeManifest?
-        public var search: Pinecone.Nexus.SearchManifest?
-
-        public init(curate: Pinecone.Nexus.CurateManifest? = nil, optimize: Pinecone.Nexus.OptimizeManifest? = nil, search: Pinecone.Nexus.SearchManifest? = nil) {
-            self.curate = curate
-            self.optimize = optimize
-            self.search = search
-        }
-    }
-}
-
-extension Pinecone.Nexus.ContextResponse {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Stats: Hashable, Sendable, JSON.Coded {
-        public var tasksTotal: Int64
-        public var tasksActive: Int64
-        public var tasksCompleted: Int64
-        public var tasksFailed: Int64
-        public var tasksCancelled: Int64
-        public var tokensTotal: Int64
-        public var runtimeSeconds: Int64
-
-        public init(tasksTotal: Int64, tasksActive: Int64, tasksCompleted: Int64, tasksFailed: Int64, tasksCancelled: Int64, tokensTotal: Int64, runtimeSeconds: Int64) {
-            self.tasksTotal = tasksTotal
-            self.tasksActive = tasksActive
-            self.tasksCompleted = tasksCompleted
-            self.tasksFailed = tasksFailed
-            self.tasksCancelled = tasksCancelled
-            self.tokensTotal = tokensTotal
-            self.runtimeSeconds = runtimeSeconds
         }
     }
 }

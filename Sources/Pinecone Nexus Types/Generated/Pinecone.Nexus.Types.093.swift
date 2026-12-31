@@ -3,40 +3,37 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PackRunningOutput: Hashable, Sendable, JSON.Coded {
+    public struct RestoreRunningOutput: Hashable, Sendable, JSON.Coded {
         public var state: String
-        public var slug: String
-        public var includeTraces: Bool?
+        public var packFilename: String?
+        public var packSize: Int64?
+        public var targetContextId: String?
+        public var targetSlug: String?
         public var startedAt: String?
-        public var sourcesTotal: Int64?
-        public var knowledgeTotal: Int64?
-        public var tracesTotal: Int64?
-        public var bytesCollected: Int64?
-        public var enriching: Bool?
-        public var filesWritten: Int64?
+        public var stageProgress: Pinecone.Nexus.StageProgress?
+        public var sourcesCount: Int64?
+        public var knowledgeCount: Int64?
 
         public init(
             state: String,
-            slug: String,
-            includeTraces: Bool? = nil,
+            packFilename: String? = nil,
+            packSize: Int64? = nil,
+            targetContextId: String? = nil,
+            targetSlug: String? = nil,
             startedAt: String? = nil,
-            sourcesTotal: Int64? = nil,
-            knowledgeTotal: Int64? = nil,
-            tracesTotal: Int64? = nil,
-            bytesCollected: Int64? = nil,
-            enriching: Bool? = nil,
-            filesWritten: Int64? = nil
+            stageProgress: Pinecone.Nexus.StageProgress? = nil,
+            sourcesCount: Int64? = nil,
+            knowledgeCount: Int64? = nil
         ) {
             self.state = state
-            self.slug = slug
-            self.includeTraces = includeTraces
+            self.packFilename = packFilename
+            self.packSize = packSize
+            self.targetContextId = targetContextId
+            self.targetSlug = targetSlug
             self.startedAt = startedAt
-            self.sourcesTotal = sourcesTotal
-            self.knowledgeTotal = knowledgeTotal
-            self.tracesTotal = tracesTotal
-            self.bytesCollected = bytesCollected
-            self.enriching = enriching
-            self.filesWritten = filesWritten
+            self.stageProgress = stageProgress
+            self.sourcesCount = sourcesCount
+            self.knowledgeCount = knowledgeCount
         }
     }
 }

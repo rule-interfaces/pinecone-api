@@ -2,39 +2,37 @@ public import JSON
 public import JSON_Macros
 
 extension Pinecone.Nexus {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ManifestTemplate: Hashable, Sendable, JSON.Coded {
-        public var id: String
-        public var label: String
-        public var description: String
-        public var whenToUse: String
-        public var sampleQuestions: [String]
-        public var manifest: Pinecone.Nexus.ManifestTemplate.Manifest
-        public var `default`: Bool?
+    @Coded(keys: .snake)
+    public struct ArchivedFileListing: Hashable, Sendable, JSON.Coded {
+        public var entries: [Pinecone.Nexus.ArchivedFileListing.Entries]
+        public var total: Int64
+        public var offset: Int64
+        public var limit: Int64
+        public var nextOffset: Int64?
 
-        public init(id: String, label: String, description: String, whenToUse: String, sampleQuestions: [String], manifest: Pinecone.Nexus.ManifestTemplate.Manifest, default: Bool? = nil) {
-            self.id = id
-            self.label = label
-            self.description = description
-            self.whenToUse = whenToUse
-            self.sampleQuestions = sampleQuestions
-            self.manifest = manifest
-            self.`default` = `default`
+        public init(entries: [Pinecone.Nexus.ArchivedFileListing.Entries], total: Int64, offset: Int64, limit: Int64, nextOffset: Int64? = nil) {
+            self.entries = entries
+            self.total = total
+            self.offset = offset
+            self.limit = limit
+            self.nextOffset = nextOffset
         }
     }
 }
 
-extension Pinecone.Nexus.ManifestTemplate {
+extension Pinecone.Nexus.ArchivedFileListing {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Manifest: Hashable, Sendable, JSON.Coded {
-        public var curate: Pinecone.Nexus.CurateManifest?
-        public var optimize: Pinecone.Nexus.OptimizeManifest?
-        public var search: Pinecone.Nexus.SearchManifest?
+    public struct Entries: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var kind: String
+        public var size: Int64
+        public var mtime: String
 
-        public init(curate: Pinecone.Nexus.CurateManifest? = nil, optimize: Pinecone.Nexus.OptimizeManifest? = nil, search: Pinecone.Nexus.SearchManifest? = nil) {
-            self.curate = curate
-            self.optimize = optimize
-            self.search = search
+        public init(name: String, kind: String, size: Int64, mtime: String) {
+            self.name = name
+            self.kind = kind
+            self.size = size
+            self.mtime = mtime
         }
     }
 }

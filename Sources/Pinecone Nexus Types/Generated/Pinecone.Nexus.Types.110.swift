@@ -3,19 +3,19 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImportLimits: Hashable, Sendable, JSON.Coded {
-        public var allowArchives: Bool?
-        public var allowedExtensions: [String]?
-        public var remainingFiles: Int64?
-        public var remainingBytes: Int64?
-        public var maxFileBytes: Int64?
+    public struct EdgeType: Hashable, Sendable, JSON.Coded {
+        public var name: String
+        public var from: String
+        public var to: String
+        public var description: String?
+        public var attributes: [String]?
 
-        public init(allowArchives: Bool? = nil, allowedExtensions: [String]? = nil, remainingFiles: Int64? = nil, remainingBytes: Int64? = nil, maxFileBytes: Int64? = nil) {
-            self.allowArchives = allowArchives
-            self.allowedExtensions = allowedExtensions
-            self.remainingFiles = remainingFiles
-            self.remainingBytes = remainingBytes
-            self.maxFileBytes = maxFileBytes
+        public init(name: String, from: String, to: String, description: String? = nil, attributes: [String]? = nil) {
+            self.name = name
+            self.from = from
+            self.to = to
+            self.description = description
+            self.attributes = attributes
         }
     }
 }

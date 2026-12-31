@@ -18,7 +18,7 @@ extension Pinecone.Nexus {
 }
 
 extension Pinecone.Nexus.SourceFileManifest {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Files: Hashable, Sendable, JSON.Coded {
         public var path: String
         public var size: Int64

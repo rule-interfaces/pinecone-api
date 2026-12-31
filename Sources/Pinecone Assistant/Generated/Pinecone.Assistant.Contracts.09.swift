@@ -1,4 +1,6 @@
 public import HTTP
+public import HTTP_Router
+public import HTTP_Router_Multipart
 public import HTTP_Router_Reply
 public import Pinecone_Assistant_Types
 
@@ -18,17 +20,23 @@ extension Pinecone.Assistant.Path.Files.Item {
         try await self.contract.files.list(assistantName: self.assistantName, PineconeAssistantContracts.API.Files.Request.ListQuery(filter: filter, limit: limit, paginationToken: paginationToken))
     }
 
-    public func upload(
-        _ query: PineconeAssistantContracts.API.Files.Request.UploadQuery,
-        _ request: PineconeAssistantContracts.API.Files.Request.Upload
-    ) async throws(Pinecone.Assistant.Failure) -> Pinecone.Assistant.OperationModel {
-        try await self.contract.files.upload(assistantName: self.assistantName, query, request).body
+    public func upload(file: HTTP.Body.Multipart.File, multimodal: String? = nil, metadata: String? = nil) async throws(Pinecone.Assistant.Failure) -> Pinecone.Assistant.OperationModel {
+        try await self.contract.files.upload(
+            assistantName: self.assistantName,
+            PineconeAssistantContracts.API.Files.Request.UploadQuery(multimodal: multimodal),
+            PineconeAssistantContracts.API.Files.Request.Upload(file: file, metadata: metadata)
+        ).body
     }
 
     public func uploadReply(
-        _ query: PineconeAssistantContracts.API.Files.Request.UploadQuery,
-        _ request: PineconeAssistantContracts.API.Files.Request.Upload
+        file: HTTP.Body.Multipart.File,
+        multimodal: String? = nil,
+        metadata: String? = nil
     ) async throws(Pinecone.Assistant.Failure) -> HTTP.Reply.Message<PineconeAssistantContracts.API.Files.Reply.UploadHeaders, Pinecone.Assistant.OperationModel> {
-        try await self.contract.files.upload(assistantName: self.assistantName, query, request)
+        try await self.contract.files.upload(
+            assistantName: self.assistantName,
+            PineconeAssistantContracts.API.Files.Request.UploadQuery(multimodal: multimodal),
+            PineconeAssistantContracts.API.Files.Request.Upload(file: file, metadata: metadata)
+        )
     }
 }

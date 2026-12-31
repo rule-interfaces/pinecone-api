@@ -3,19 +3,25 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct EdgeType: Hashable, Sendable, JSON.Coded {
-        public var name: String
-        public var from: String
-        public var to: String
-        public var description: String?
-        public var attributes: [String]?
+    public struct TraceCall: Hashable, Sendable, JSON.Coded {
+        public var fn: String?
+        public var category: String?
+        public var args: JSON?
+        public var result: JSON?
+        public var durationMs: Int64?
+        public var ok: Bool?
+        public var scoreSpace: String?
+        public var error: String?
 
-        public init(name: String, from: String, to: String, description: String? = nil, attributes: [String]? = nil) {
-            self.name = name
-            self.from = from
-            self.to = to
-            self.description = description
-            self.attributes = attributes
+        public init(fn: String? = nil, category: String? = nil, args: JSON? = nil, result: JSON? = nil, durationMs: Int64? = nil, ok: Bool? = nil, scoreSpace: String? = nil, error: String? = nil) {
+            self.fn = fn
+            self.category = category
+            self.args = args
+            self.result = result
+            self.durationMs = durationMs
+            self.ok = ok
+            self.scoreSpace = scoreSpace
+            self.error = error
         }
     }
 }

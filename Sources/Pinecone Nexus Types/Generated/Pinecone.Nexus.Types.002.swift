@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Pinecone.Nexus {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct IdentityResponse: Hashable, Sendable, JSON.Coded {
         public var user: String
         public var projectId: String

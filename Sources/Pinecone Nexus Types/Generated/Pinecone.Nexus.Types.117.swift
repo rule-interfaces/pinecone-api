@@ -3,17 +3,21 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SeamUsage: Hashable, Sendable, JSON.Coded {
-        public var kind: String
-        public var tier: String
-        public var embedTokens: Int64
-        public var rerankUnits: Int64
+    public struct ImportManifestEntry: Hashable, Sendable, JSON.Coded {
+        public var src: String
+        public var action: String
+        public var out: [String]
+        public var fmt: String
+        public var reason: String
+        public var bytes: Int64
 
-        public init(kind: String, tier: String, embedTokens: Int64, rerankUnits: Int64) {
-            self.kind = kind
-            self.tier = tier
-            self.embedTokens = embedTokens
-            self.rerankUnits = rerankUnits
+        public init(src: String, action: String, out: [String], fmt: String, reason: String, bytes: Int64) {
+            self.src = src
+            self.action = action
+            self.out = out
+            self.fmt = fmt
+            self.reason = reason
+            self.bytes = bytes
         }
     }
 }

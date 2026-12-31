@@ -1,30 +1,57 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TraceStep: Hashable, Sendable, JSON.Coded {
-        public var stepId: String?
-        public var commentary: String?
-        public var code: Pinecone.Nexus.StepCode?
-        public var calls: [Pinecone.Nexus.TraceCall]?
-        public var strategy: Pinecone.Nexus.StepStrategy?
-        public var cost: Pinecone.Nexus.StepCost?
+    public struct Session: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var projectId: String
+        public var createdBy: String
+        public var scope: [String]
+        public var models: [String]
+        public var tools: [String]
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var workspace: String?
+        public var title: String?
+        public var systemPrompt: String?
+        public var guardrails: String?
+        public var workflow: String?
+        public var lastQueryId: String?
 
         public init(
-            stepId: String? = nil,
-            commentary: String? = nil,
-            code: Pinecone.Nexus.StepCode? = nil,
-            calls: [Pinecone.Nexus.TraceCall]? = nil,
-            strategy: Pinecone.Nexus.StepStrategy? = nil,
-            cost: Pinecone.Nexus.StepCost? = nil
+            id: String,
+            projectId: String,
+            createdBy: String,
+            scope: [String],
+            models: [String],
+            tools: [String],
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            workspace: String? = nil,
+            title: String? = nil,
+            systemPrompt: String? = nil,
+            guardrails: String? = nil,
+            workflow: String? = nil,
+            lastQueryId: String? = nil
         ) {
-            self.stepId = stepId
-            self.commentary = commentary
-            self.code = code
-            self.calls = calls
-            self.strategy = strategy
-            self.cost = cost
+            self.id = id
+            self.projectId = projectId
+            self.createdBy = createdBy
+            self.scope = scope
+            self.models = models
+            self.tools = tools
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.workspace = workspace
+            self.title = title
+            self.systemPrompt = systemPrompt
+            self.guardrails = guardrails
+            self.workflow = workflow
+            self.lastQueryId = lastQueryId
         }
     }
 }

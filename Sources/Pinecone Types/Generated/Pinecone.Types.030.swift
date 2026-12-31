@@ -7,7 +7,7 @@ import JSON_IETF_RFC_9562
 public import JSON_Macros
 
 extension Pinecone {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct Project: Hashable, Sendable, JSON.Coded {
         public var id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>
         public var name: String

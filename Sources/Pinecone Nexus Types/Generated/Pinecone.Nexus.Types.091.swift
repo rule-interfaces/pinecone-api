@@ -3,21 +3,40 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchCcTurnCompletedOutput: Hashable, Sendable, JSON.Coded {
-        public var status: String
-        public var queryId: String
-        public var answer: String
-        public var citations: [String]
-        public var latencyMs: Int64
-        public var steps: Int64
+    public struct PackRunningOutput: Hashable, Sendable, JSON.Coded {
+        public var state: String
+        public var slug: String
+        public var includeTraces: Bool?
+        public var startedAt: String?
+        public var sourcesTotal: Int64?
+        public var knowledgeTotal: Int64?
+        public var tracesTotal: Int64?
+        public var bytesCollected: Int64?
+        public var enriching: Bool?
+        public var filesWritten: Int64?
 
-        public init(status: String, queryId: String, answer: String, citations: [String], latencyMs: Int64, steps: Int64) {
-            self.status = status
-            self.queryId = queryId
-            self.answer = answer
-            self.citations = citations
-            self.latencyMs = latencyMs
-            self.steps = steps
+        public init(
+            state: String,
+            slug: String,
+            includeTraces: Bool? = nil,
+            startedAt: String? = nil,
+            sourcesTotal: Int64? = nil,
+            knowledgeTotal: Int64? = nil,
+            tracesTotal: Int64? = nil,
+            bytesCollected: Int64? = nil,
+            enriching: Bool? = nil,
+            filesWritten: Int64? = nil
+        ) {
+            self.state = state
+            self.slug = slug
+            self.includeTraces = includeTraces
+            self.startedAt = startedAt
+            self.sourcesTotal = sourcesTotal
+            self.knowledgeTotal = knowledgeTotal
+            self.tracesTotal = tracesTotal
+            self.bytesCollected = bytesCollected
+            self.enriching = enriching
+            self.filesWritten = filesWritten
         }
     }
 }

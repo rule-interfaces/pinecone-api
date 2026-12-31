@@ -3,15 +3,13 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct PackInput: Hashable, Sendable, JSON.Coded {
-        public var includeTraces: Bool
-        public var slug: String
-        public var contextId: String
+    public struct ExploreInput: Hashable, Sendable, JSON.Coded {
+        public var guide: String
+        public var trigger: String
 
-        public init(includeTraces: Bool, slug: String, contextId: String) {
-            self.includeTraces = includeTraces
-            self.slug = slug
-            self.contextId = contextId
+        public init(guide: String, trigger: String) {
+            self.guide = guide
+            self.trigger = trigger
         }
     }
 }

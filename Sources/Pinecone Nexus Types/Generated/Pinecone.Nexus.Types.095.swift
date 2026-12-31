@@ -3,52 +3,49 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct RestoreRunningOutput: Hashable, Sendable, JSON.Coded {
-        public var state: String
-        public var packFilename: String?
-        public var packSize: Int64?
-        public var targetContextId: String?
-        public var targetSlug: String?
-        public var startedAt: String?
-        public var stageProgress: Pinecone.Nexus.RestoreRunningOutput.StageProgress?
-        public var sourcesCount: Int64?
-        public var knowledgeCount: Int64?
+    public struct OptimizeResultOutput: Hashable, Sendable, JSON.Coded {
+        public var status: String
+        public var bestScore: Double
+        public var bestIteration: Int64
+        public var bestLatencyOk: Bool
+        public var totalIterations: Int64
+        public var passRateThreshold: Double
+        public var elapsedSeconds: Double
+        public var usage: Pinecone.Nexus.ChatUsage
+        public var models: [String: String]
+        public var manifest: Pinecone.Nexus.Manifest
+        public var changedLegs: [String]
+        public var p90LatencyLimitMs: Double?
+        public var unknownModels: [String]?
 
         public init(
-            state: String,
-            packFilename: String? = nil,
-            packSize: Int64? = nil,
-            targetContextId: String? = nil,
-            targetSlug: String? = nil,
-            startedAt: String? = nil,
-            stageProgress: Pinecone.Nexus.RestoreRunningOutput.StageProgress? = nil,
-            sourcesCount: Int64? = nil,
-            knowledgeCount: Int64? = nil
+            status: String,
+            bestScore: Double,
+            bestIteration: Int64,
+            bestLatencyOk: Bool,
+            totalIterations: Int64,
+            passRateThreshold: Double,
+            elapsedSeconds: Double,
+            usage: Pinecone.Nexus.ChatUsage,
+            models: [String: String],
+            manifest: Pinecone.Nexus.Manifest,
+            changedLegs: [String],
+            p90LatencyLimitMs: Double? = nil,
+            unknownModels: [String]? = nil
         ) {
-            self.state = state
-            self.packFilename = packFilename
-            self.packSize = packSize
-            self.targetContextId = targetContextId
-            self.targetSlug = targetSlug
-            self.startedAt = startedAt
-            self.stageProgress = stageProgress
-            self.sourcesCount = sourcesCount
-            self.knowledgeCount = knowledgeCount
-        }
-    }
-}
-
-extension Pinecone.Nexus.RestoreRunningOutput {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct StageProgress: Hashable, Sendable, JSON.Coded {
-        public var phase: String
-        public var done: Int64
-        public var total: Int64
-
-        public init(phase: String, done: Int64, total: Int64) {
-            self.phase = phase
-            self.done = done
-            self.total = total
+            self.status = status
+            self.bestScore = bestScore
+            self.bestIteration = bestIteration
+            self.bestLatencyOk = bestLatencyOk
+            self.totalIterations = totalIterations
+            self.passRateThreshold = passRateThreshold
+            self.elapsedSeconds = elapsedSeconds
+            self.usage = usage
+            self.models = models
+            self.manifest = manifest
+            self.changedLegs = changedLegs
+            self.p90LatencyLimitMs = p90LatencyLimitMs
+            self.unknownModels = unknownModels
         }
     }
 }

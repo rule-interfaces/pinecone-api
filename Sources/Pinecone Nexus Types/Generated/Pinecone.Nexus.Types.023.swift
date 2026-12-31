@@ -3,19 +3,17 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct OptimizeManifest: Hashable, Sendable, JSON.Coded {
-        public var schedule: String?
-        public var latencyThresholdMs: Int64?
-        public var minGroupSize: Int64?
-        public var evalPassRateThreshold: Double?
-        public var maxIterations: Int64?
+    public struct CandidateQuery: Hashable, Sendable, JSON.Coded {
+        public var ask: String?
+        public var answer: String?
+        public var fallbackToChunks: Bool?
+        public var latencyMs: Double?
 
-        public init(schedule: String? = nil, latencyThresholdMs: Int64? = nil, minGroupSize: Int64? = nil, evalPassRateThreshold: Double? = nil, maxIterations: Int64? = nil) {
-            self.schedule = schedule
-            self.latencyThresholdMs = latencyThresholdMs
-            self.minGroupSize = minGroupSize
-            self.evalPassRateThreshold = evalPassRateThreshold
-            self.maxIterations = maxIterations
+        public init(ask: String? = nil, answer: String? = nil, fallbackToChunks: Bool? = nil, latencyMs: Double? = nil) {
+            self.ask = ask
+            self.answer = answer
+            self.fallbackToChunks = fallbackToChunks
+            self.latencyMs = latencyMs
         }
     }
 }

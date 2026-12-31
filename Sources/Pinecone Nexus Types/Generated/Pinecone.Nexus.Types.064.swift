@@ -3,19 +3,28 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TaskProgress: Hashable, Sendable, JSON.Coded {
-        public var phase: Int64
-        public var phases: Int64
-        public var label: String
-        public var pct: Double
-        public var etaSeconds: Int64?
+    public struct ChunksConfig: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+        public var embeddingModel: String?
+        public var chunking: Pinecone.Nexus.ChunkingConfig?
+        public var keyword: Pinecone.Nexus.ChunksConfig.Keyword?
 
-        public init(phase: Int64, phases: Int64, label: String, pct: Double, etaSeconds: Int64? = nil) {
-            self.phase = phase
-            self.phases = phases
-            self.label = label
-            self.pct = pct
-            self.etaSeconds = etaSeconds
+        public init(enabled: Bool? = nil, embeddingModel: String? = nil, chunking: Pinecone.Nexus.ChunkingConfig? = nil, keyword: Pinecone.Nexus.ChunksConfig.Keyword? = nil) {
+            self.enabled = enabled
+            self.embeddingModel = embeddingModel
+            self.chunking = chunking
+            self.keyword = keyword
+        }
+    }
+}
+
+extension Pinecone.Nexus.ChunksConfig {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Keyword: Hashable, Sendable, JSON.Coded {
+        public var enabled: Bool?
+
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
         }
     }
 }

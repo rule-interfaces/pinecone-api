@@ -2,41 +2,32 @@ public import JSON
 public import JSON_Macros
 
 extension Pinecone.Nexus {
-    public enum StepCode: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case document(Pinecone.Nexus.StepCode.Document)
-        case other(JSON)
-    }
-}
-
-extension Pinecone.Nexus.StepCode {
-    public static var coder: Pinecone.Nexus.Alternatives<Self> {
-        .init(
-            read: { (json: JSON) throws(JSON.Error) in
-                if json.isString { return .text(try String.coder.parse(json: json)) }
-                if json.isObject { return .document(try Pinecone.Nexus.StepCode.Document.coder.parse(json: json)) }
-                return .other(json)
-            },
-            write: { (value: Self) throws(JSON.Error) in
-                switch value {
-                case .text(let value): try String.coder.json(value)
-                case .document(let value): try Pinecone.Nexus.StepCode.Document.coder.json(value)
-                case .other(let value): value
-                }
-            }
-        )
-    }
-}
-
-extension Pinecone.Nexus.StepCode {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Document: Hashable, Sendable, JSON.Coded {
-        public var language: String?
-        public var source: String?
+    public struct StepCost: Hashable, Sendable, JSON.Coded {
+        public var tokensIn: Int64?
+        public var tokensOut: Int64?
+        public var decideMs: Int64?
+        public var executeMs: Int64?
+        public var tokensInCached: Int64?
+        public var tokensInCacheWrite: Int64?
+        public var tokensInFresh: Int64?
 
-        public init(language: String? = nil, source: String? = nil) {
-            self.language = language
-            self.source = source
+        public init(
+            tokensIn: Int64? = nil,
+            tokensOut: Int64? = nil,
+            decideMs: Int64? = nil,
+            executeMs: Int64? = nil,
+            tokensInCached: Int64? = nil,
+            tokensInCacheWrite: Int64? = nil,
+            tokensInFresh: Int64? = nil
+        ) {
+            self.tokensIn = tokensIn
+            self.tokensOut = tokensOut
+            self.decideMs = decideMs
+            self.executeMs = executeMs
+            self.tokensInCached = tokensInCached
+            self.tokensInCacheWrite = tokensInCacheWrite
+            self.tokensInFresh = tokensInFresh
         }
     }
 }

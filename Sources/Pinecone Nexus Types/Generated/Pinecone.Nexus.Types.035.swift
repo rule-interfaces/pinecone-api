@@ -1,36 +1,32 @@
-public import Coder
-public import IETF_RFC_3339
 public import JSON
-import JSON_IETF_RFC_3339
-public import JSON_Macros
 
 extension Pinecone.Nexus {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct ProjectTaskStats: Hashable, Sendable, JSON.Coded {
-        public var tasksTotal: Int64
-        public var tasksActive: Int64
-        public var tasksCompleted: Int64
-        public var tasksCancelled: Int64
-        public var tasksByState: [String: Int64]
-        public var tasksByWorkflow: [String: Int64]
-        public var capturedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+    public enum TaskFileListing: Hashable, Sendable, JSON.Coded {
+        indirect case archivedFileListing(Pinecone.Nexus.ArchivedFileListing)
+        indirect case liveFileListing(Pinecone.Nexus.LiveFileListing)
+        case other(JSON)
+    }
+}
 
-        public init(
-            tasksTotal: Int64,
-            tasksActive: Int64,
-            tasksCompleted: Int64,
-            tasksCancelled: Int64,
-            tasksByState: [String: Int64],
-            tasksByWorkflow: [String: Int64],
-            capturedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
-        ) {
-            self.tasksTotal = tasksTotal
-            self.tasksActive = tasksActive
-            self.tasksCompleted = tasksCompleted
-            self.tasksCancelled = tasksCancelled
-            self.tasksByState = tasksByState
-            self.tasksByWorkflow = tasksByWorkflow
-            self.capturedAt = capturedAt
-        }
+extension Pinecone.Nexus.TaskFileListing {
+    public static var coder: Pinecone.Nexus.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isObject && Pinecone.Nexus.has(json, ["entries", "total", "offset", "limit"]) {
+                    do throws(JSON.Error) {
+                        return .archivedFileListing(try Pinecone.Nexus.ArchivedFileListing.coder.parse(json: json))
+                    } catch {}
+                }
+                if json.isObject && Pinecone.Nexus.has(json, ["entries", "total", "offset", "limit"]) { return .liveFileListing(try Pinecone.Nexus.LiveFileListing.coder.parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .archivedFileListing(let value): try Pinecone.Nexus.ArchivedFileListing.coder.json(value)
+                case .liveFileListing(let value): try Pinecone.Nexus.LiveFileListing.coder.json(value)
+                case .other(let value): value
+                }
+            }
+        )
     }
 }

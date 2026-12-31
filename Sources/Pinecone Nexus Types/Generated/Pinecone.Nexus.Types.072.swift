@@ -3,15 +3,15 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StepTruncation: Hashable, Sendable, JSON.Coded {
-        public var truncated: Bool?
-        public var droppedDocuments: Int64?
-        public var droppedToolCalls: Int64?
+    public struct QueryCreatedEvent: Hashable, Sendable, JSON.Coded {
+        public var type: String?
+        public var queryId: String?
+        public var sessionId: String?
 
-        public init(truncated: Bool? = nil, droppedDocuments: Int64? = nil, droppedToolCalls: Int64? = nil) {
-            self.truncated = truncated
-            self.droppedDocuments = droppedDocuments
-            self.droppedToolCalls = droppedToolCalls
+        public init(type: String? = nil, queryId: String? = nil, sessionId: String? = nil) {
+            self.type = type
+            self.queryId = queryId
+            self.sessionId = sessionId
         }
     }
 }

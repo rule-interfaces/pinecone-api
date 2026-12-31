@@ -5,7 +5,7 @@ import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Pinecone {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct BackupScheduleResponse: Hashable, Sendable, JSON.Coded {
         public var scheduleId: String
         public var name: String

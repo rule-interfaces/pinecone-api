@@ -9,6 +9,7 @@ public import HTTP_Router_Reply
 public import HTTP_Router_Stream
 import IETF_RFC_9110
 public import Interface
+import JSON
 public import Pinecone_Nexus_Types
 
 extension PineconeNexusContracts.API.Queries {

@@ -2,7 +2,7 @@ public import JSON
 public import JSON_Macros
 
 extension Pinecone.Index {
-    @Coded(keys: .snake, nulls: .omitted)
+    @Coded(keys: .snake)
     public struct DocumentSearchClauseScore: Hashable, Sendable, JSON.Coded {
         public var rank: Int32
         public var score: Double?

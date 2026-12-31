@@ -138,19 +138,11 @@ extension PineconeNexusContracts.API.Contexts.Request {
         public var name: String
         public var description: String?
         public var guide: String?
-        public var manifest: PineconeNexusContracts.API.Contexts.Request.Create.Manifest?
+        public var manifest: Pinecone.Nexus.Manifest?
         public var kind: String?
         public var pineconeApiKey: String?
 
-        public init(
-            slug: String,
-            name: String,
-            description: String? = nil,
-            guide: String? = nil,
-            manifest: PineconeNexusContracts.API.Contexts.Request.Create.Manifest? = nil,
-            kind: String? = nil,
-            pineconeApiKey: String? = nil
-        ) {
+        public init(slug: String, name: String, description: String? = nil, guide: String? = nil, manifest: Pinecone.Nexus.Manifest? = nil, kind: String? = nil, pineconeApiKey: String? = nil) {
             self.slug = slug
             self.name = name
             self.description = description
@@ -231,10 +223,10 @@ extension PineconeNexusContracts.API.Contexts.Request {
 extension PineconeNexusContracts.API.Contexts.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Profile: Hashable, Sendable, JSON.Coded {
-        public var manifest: PineconeNexusContracts.API.Contexts.Request.Profile.Manifest?
+        public var manifest: Pinecone.Nexus.Manifest?
         public var pineconeApiKey: String?
 
-        public init(manifest: PineconeNexusContracts.API.Contexts.Request.Profile.Manifest? = nil, pineconeApiKey: String? = nil) {
+        public init(manifest: Pinecone.Nexus.Manifest? = nil, pineconeApiKey: String? = nil) {
             self.manifest = manifest
             self.pineconeApiKey = pineconeApiKey
         }
@@ -254,36 +246,6 @@ extension PineconeNexusContracts.API.Contexts.Request {
             self.limit = limit
             self.paginationToken = paginationToken
             self.includeMetadata = includeMetadata
-        }
-    }
-}
-
-extension PineconeNexusContracts.API.Contexts.Request.Create {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Manifest: Hashable, Sendable, JSON.Coded {
-        public var curate: Pinecone.Nexus.CurateManifest?
-        public var optimize: Pinecone.Nexus.OptimizeManifest?
-        public var search: Pinecone.Nexus.SearchManifest?
-
-        public init(curate: Pinecone.Nexus.CurateManifest? = nil, optimize: Pinecone.Nexus.OptimizeManifest? = nil, search: Pinecone.Nexus.SearchManifest? = nil) {
-            self.curate = curate
-            self.optimize = optimize
-            self.search = search
-        }
-    }
-}
-
-extension PineconeNexusContracts.API.Contexts.Request.Profile {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Manifest: Hashable, Sendable, JSON.Coded {
-        public var curate: Pinecone.Nexus.CurateManifest?
-        public var optimize: Pinecone.Nexus.OptimizeManifest?
-        public var search: Pinecone.Nexus.SearchManifest?
-
-        public init(curate: Pinecone.Nexus.CurateManifest? = nil, optimize: Pinecone.Nexus.OptimizeManifest? = nil, search: Pinecone.Nexus.SearchManifest? = nil) {
-            self.curate = curate
-            self.optimize = optimize
-            self.search = search
         }
     }
 }

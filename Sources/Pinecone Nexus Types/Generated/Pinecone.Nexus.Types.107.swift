@@ -3,12 +3,10 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct StatusErrorOutput: Hashable, Sendable, JSON.Coded {
-        public var status: String
+    public struct ErrorOutput: Hashable, Sendable, JSON.Coded {
         public var error: String
 
-        public init(status: String, error: String) {
-            self.status = status
+        public init(error: String) {
             self.error = error
         }
     }

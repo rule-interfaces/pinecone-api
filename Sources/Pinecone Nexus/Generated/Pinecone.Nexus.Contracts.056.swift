@@ -18,7 +18,7 @@ extension Pinecone.Nexus.Path.Contexts {
         name: String,
         description: String? = nil,
         guide: String? = nil,
-        manifest: PineconeNexusContracts.API.Contexts.Request.Create.Manifest? = nil,
+        manifest: Pinecone.Nexus.Manifest? = nil,
         kind: String? = nil,
         pineconeApiKey: String? = nil
     ) async throws(Pinecone.Nexus.Failure) -> Pinecone.Nexus.ContextResponse {

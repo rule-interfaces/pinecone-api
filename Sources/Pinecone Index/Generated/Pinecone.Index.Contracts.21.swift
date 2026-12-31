@@ -26,7 +26,7 @@ extension PineconeIndexContracts.API.Records.Namespaces.Upsert: HTTP.Acknowledge
         "records/namespaces"
         \.namespace
         "upsert"
-        HTTP.Body.json([Pinecone.Index.UpsertRecord].self, type: "application", subtype: "x-ndjson")
+        HTTP.Body.lines(Pinecone.Index.UpsertRecord.self)
     }
 }
 

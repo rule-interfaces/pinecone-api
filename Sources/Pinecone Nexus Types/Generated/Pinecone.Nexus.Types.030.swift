@@ -1,52 +1,60 @@
+public import Coder
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct Trace: Hashable, Sendable, JSON.Coded {
-        public var steps: [Pinecone.Nexus.TraceStep]?
-        public var rollup: Pinecone.Nexus.Trace.Rollup?
-
-        public init(steps: [Pinecone.Nexus.TraceStep]? = nil, rollup: Pinecone.Nexus.Trace.Rollup? = nil) {
-            self.steps = steps
-            self.rollup = rollup
-        }
-    }
-}
-
-extension Pinecone.Nexus.Trace {
-    @Coded(keys: .snake, nulls: .omitted)
-    public struct Rollup: Hashable, Sendable, JSON.Coded {
-        public var type: String?
-        public var queryId: String?
-        public var nSteps: Int64?
-        public var nToolCalls: Int64?
-        public var byCategory: [String: Int64]?
-        public var totalHits: Int64?
-        public var durationMs: Int64?
-        public var cacheReadTokens: Int64?
-        public var cacheWriteTokens: Int64?
+    public struct SessionWithQueries: Hashable, Sendable, JSON.Coded {
+        public var id: String
+        public var projectId: String
+        public var createdBy: String
+        public var scope: [String]
+        public var models: [String]
+        public var tools: [String]
+        public var createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>
+        public var queries: [Pinecone.Nexus.Query]
+        public var workspace: String?
+        public var title: String?
+        public var systemPrompt: String?
+        public var guardrails: String?
+        public var workflow: String?
+        public var lastQueryId: String?
 
         public init(
-            type: String? = nil,
-            queryId: String? = nil,
-            nSteps: Int64? = nil,
-            nToolCalls: Int64? = nil,
-            byCategory: [String: Int64]? = nil,
-            totalHits: Int64? = nil,
-            durationMs: Int64? = nil,
-            cacheReadTokens: Int64? = nil,
-            cacheWriteTokens: Int64? = nil
+            id: String,
+            projectId: String,
+            createdBy: String,
+            scope: [String],
+            models: [String],
+            tools: [String],
+            createdAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            updatedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>,
+            queries: [Pinecone.Nexus.Query],
+            workspace: String? = nil,
+            title: String? = nil,
+            systemPrompt: String? = nil,
+            guardrails: String? = nil,
+            workflow: String? = nil,
+            lastQueryId: String? = nil
         ) {
-            self.type = type
-            self.queryId = queryId
-            self.nSteps = nSteps
-            self.nToolCalls = nToolCalls
-            self.byCategory = byCategory
-            self.totalHits = totalHits
-            self.durationMs = durationMs
-            self.cacheReadTokens = cacheReadTokens
-            self.cacheWriteTokens = cacheWriteTokens
+            self.id = id
+            self.projectId = projectId
+            self.createdBy = createdBy
+            self.scope = scope
+            self.models = models
+            self.tools = tools
+            self.createdAt = createdAt
+            self.updatedAt = updatedAt
+            self.queries = queries
+            self.workspace = workspace
+            self.title = title
+            self.systemPrompt = systemPrompt
+            self.guardrails = guardrails
+            self.workflow = workflow
+            self.lastQueryId = lastQueryId
         }
     }
 }

@@ -3,21 +3,19 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ImportManifestEntry: Hashable, Sendable, JSON.Coded {
-        public var src: String
-        public var action: String
-        public var out: [String]
-        public var fmt: String
-        public var reason: String
-        public var bytes: Int64
+    public struct CurateUsage: Hashable, Sendable, JSON.Coded {
+        public var promptTokens: Int64
+        public var completionTokens: Int64
+        public var totalTokens: Int64
+        public var byModel: [String: Pinecone.Nexus.ModelUsage]
+        public var embedByModel: [String: Pinecone.Nexus.SeamUsage]
 
-        public init(src: String, action: String, out: [String], fmt: String, reason: String, bytes: Int64) {
-            self.src = src
-            self.action = action
-            self.out = out
-            self.fmt = fmt
-            self.reason = reason
-            self.bytes = bytes
+        public init(promptTokens: Int64, completionTokens: Int64, totalTokens: Int64, byModel: [String: Pinecone.Nexus.ModelUsage], embedByModel: [String: Pinecone.Nexus.SeamUsage]) {
+            self.promptTokens = promptTokens
+            self.completionTokens = completionTokens
+            self.totalTokens = totalTokens
+            self.byModel = byModel
+            self.embedByModel = embedByModel
         }
     }
 }

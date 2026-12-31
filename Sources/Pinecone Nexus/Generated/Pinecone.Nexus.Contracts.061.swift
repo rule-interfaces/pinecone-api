@@ -1,5 +1,5 @@
 public import HTTP
-public import HTTP_Router_Stream
+public import HTTP_Router_Interface
 public import Pinecone_Nexus_Types
 
 extension Pinecone.Nexus.Path.Queries.Item {

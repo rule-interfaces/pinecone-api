@@ -3,43 +3,19 @@ public import JSON_Macros
 
 extension Pinecone.Nexus {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct TaskStep: Hashable, Sendable, JSON.Coded {
-        public var stepId: String
-        public var status: String
-        public var type: String?
-        public var content: String?
-        public var commentary: String?
-        public var code: String?
-        public var result: String?
-        public var cumInputTokens: Int64?
-        public var cumOutputTokens: Int64?
-        public var jobId: String?
-        public var path: String?
+    public struct TaskProgress: Hashable, Sendable, JSON.Coded {
+        public var phase: Int64
+        public var phases: Int64
+        public var label: String
+        public var pct: Double
+        public var etaSeconds: Int64?
 
-        public init(
-            stepId: String,
-            status: String,
-            type: String? = nil,
-            content: String? = nil,
-            commentary: String? = nil,
-            code: String? = nil,
-            result: String? = nil,
-            cumInputTokens: Int64? = nil,
-            cumOutputTokens: Int64? = nil,
-            jobId: String? = nil,
-            path: String? = nil
-        ) {
-            self.stepId = stepId
-            self.status = status
-            self.type = type
-            self.content = content
-            self.commentary = commentary
-            self.code = code
-            self.result = result
-            self.cumInputTokens = cumInputTokens
-            self.cumOutputTokens = cumOutputTokens
-            self.jobId = jobId
-            self.path = path
+        public init(phase: Int64, phases: Int64, label: String, pct: Double, etaSeconds: Int64? = nil) {
+            self.phase = phase
+            self.phases = phases
+            self.label = label
+            self.pct = pct
+            self.etaSeconds = etaSeconds
         }
     }
 }
