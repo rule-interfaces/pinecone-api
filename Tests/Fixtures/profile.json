@@ -2,24 +2,24 @@
   "namespace": "Pinecone",
   "module": "Pinecone",
   "also": [
-    "Tests/Fixtures/admin_2026-10.oas.yaml",
-    "Tests/Fixtures/assistant_control_2026-10.oas.yaml",
-    "Tests/Fixtures/db_metrics_2026-10.oas.yaml",
-    "Tests/Fixtures/inference_2026-10.oas.yaml",
-    "Tests/Fixtures/nexus_control_2026-10.oas.yaml",
-    "Tests/Fixtures/oauth_2026-10.oas.yaml"
+    "Tests/Fixtures/admin.oas.yaml",
+    "Tests/Fixtures/assistant_control.oas.yaml",
+    "Tests/Fixtures/db_metrics.oas.yaml",
+    "Tests/Fixtures/inference.oas.yaml",
+    "Tests/Fixtures/nexus_control.oas.yaml",
+    "Tests/Fixtures/oauth.oas.yaml"
   ],
   "renames": {
-    "Tests/Fixtures/admin_2026-10.oas.yaml": {
+    "Tests/Fixtures/admin.oas.yaml": {
       "PaginationResponse": "AdminPaginationResponse"
     },
-    "Tests/Fixtures/oauth_2026-10.oas.yaml": {
+    "Tests/Fixtures/oauth.oas.yaml": {
       "ErrorResponse": "OAuthErrorResponse"
     },
-    "Tests/Fixtures/db_metrics_2026-10.oas.yaml": {
+    "Tests/Fixtures/db_metrics.oas.yaml": {
       "ErrorResponse": "MetricsErrorResponse"
     },
-    "Tests/Fixtures/nexus_control_2026-10.oas.yaml": {
+    "Tests/Fixtures/nexus_control.oas.yaml": {
       "ErrorResponse": "WorkspaceErrorResponse"
     }
   },

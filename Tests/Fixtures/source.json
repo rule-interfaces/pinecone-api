@@ -1,0 +1,83 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/admin_{version}.oas.yaml",
+    "file": "Tests/Fixtures/admin.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10",
+    "writes": [
+      "Sources/Pinecone Access/Pinecone.version.swift",
+      "Tests/Pinecone Tests/Pinecone Tests.swift"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/assistant_control_{version}.oas.yaml",
+    "file": "Tests/Fixtures/assistant_control.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/assistant_data_{version}.oas.yaml",
+    "file": "Tests/Fixtures/assistant_data.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/assistant_evaluation_{version}.oas.yaml",
+    "file": "Tests/Fixtures/assistant_evaluation.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/db_control_{version}.oas.yaml",
+    "file": "Tests/Fixtures/db_control.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/db_data_{version}.oas.yaml",
+    "file": "Tests/Fixtures/db_data.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/db_metrics_{version}.oas.yaml",
+    "file": "Tests/Fixtures/db_metrics.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/inference_{version}.oas.yaml",
+    "file": "Tests/Fixtures/inference.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/nexus_control_{version}.oas.yaml",
+    "file": "Tests/Fixtures/nexus_control.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/nexus_data_{version}.oas.yaml",
+    "file": "Tests/Fixtures/nexus_data.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/pinecone-io/pinecone-api/main/{version}/oauth_{version}.oas.yaml",
+    "file": "Tests/Fixtures/oauth.oas.yaml",
+    "version": "https://api.github.com/repos/pinecone-io/pinecone-api/contents",
+    "pick": "[.[] | select(.type == \"dir\" and (.name | test(\"^[0-9]{4}-[0-9]{2}$\"))) | .name] | max",
+    "taken": "2026-10"
+  }
+]
