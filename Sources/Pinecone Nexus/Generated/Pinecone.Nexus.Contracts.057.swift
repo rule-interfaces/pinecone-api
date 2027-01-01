@@ -1,5 +1,5 @@
+public import Async_Sequence
 public import HTTP
-public import HTTP_Router_Interface
 public import HTTP_Router_Reply
 public import JSON
 public import Pinecone_Nexus_Types
@@ -96,7 +96,7 @@ extension Pinecone.Nexus.Path.Query {
         maxRetrieved: Int64? = nil,
         maxRetrievedChars: Int64? = nil,
         comparisonGroup: String? = nil
-    ) async throws(Pinecone.Nexus.Failure) -> HTTP.Stream<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure> {
+    ) async throws(Pinecone.Nexus.Failure) -> Async.Sequence.Witness<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure> {
         try await self.contract.query.createStream(
             PineconeNexusContracts.API.Query.Request.Create(
                 ask: ask,

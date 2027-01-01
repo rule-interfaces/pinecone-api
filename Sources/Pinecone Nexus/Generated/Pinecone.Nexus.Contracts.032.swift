@@ -1,3 +1,4 @@
+public import Async_Sequence
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -19,7 +20,7 @@ extension PineconeNexusContracts.API.Queries {
             func get(
                 id: String,
                 _ headers: PineconeNexusContracts.API.Queries.Events.Request.GetHeaders
-            ) async throws(Pinecone.Nexus.Failure) -> HTTP.Stream<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure>
+            ) async throws(Pinecone.Nexus.Failure) -> Async.Sequence.Witness<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure>
         }
     }
 }

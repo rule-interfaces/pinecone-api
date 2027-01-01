@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import Pinecone_Nexus_Types
 
 extension Pinecone.Nexus.Path.Queries.Item {
@@ -14,7 +13,7 @@ extension Pinecone.Nexus.Path.Queries.Item {
 }
 
 extension Pinecone.Nexus.Path.Queries.Item.Events {
-    public func get(lastEventId: String? = nil) async throws(Pinecone.Nexus.Failure) -> HTTP.Stream<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure> {
+    public func get(lastEventId: String? = nil) async throws(Pinecone.Nexus.Failure) -> Async.Sequence.Witness<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure> {
         try await self.contract.queries.events.get(id: self.id, PineconeNexusContracts.API.Queries.Events.Request.GetHeaders(lastEventId: lastEventId))
     }
 }

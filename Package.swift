@@ -25,6 +25,7 @@ let package = Package(
         .trait(name: "Generator", description: "Pinecone Generator: writes the Generated folders from the pinned descriptions"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/email", branch: "main", traits: ["Form", "JSON"]),
@@ -156,6 +157,7 @@ let package = Package(
             name: "Pinecone Assistant",
             dependencies: [
                 .target(name: "Pinecone Assistant Types"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
@@ -209,6 +211,7 @@ let package = Package(
             name: "Pinecone Nexus",
             dependencies: [
                 .target(name: "Pinecone Nexus Types"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "Form", package: "form"),

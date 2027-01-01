@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -18,7 +19,7 @@ extension PineconeAssistantContracts.API {
             func createStream(
                 assistantName: String,
                 _ request: PineconeAssistantContracts.API.Chat.Request.Create
-            ) async throws(Pinecone.Assistant.Failure) -> HTTP.Stream<Pinecone.Assistant.StreamChatChunkModel, Pinecone.Assistant.Failure>
+            ) async throws(Pinecone.Assistant.Failure) -> Async.Sequence.Witness<Pinecone.Assistant.StreamChatChunkModel, Pinecone.Assistant.Failure>
             func create(assistantName: String, _ request: PineconeAssistantContracts.API.Chat.Request.Create) async throws(Pinecone.Assistant.Failure) -> Pinecone.Assistant.ChatModel
             func context(assistantName: String, _ request: PineconeAssistantContracts.API.Chat.Request.Context) async throws(Pinecone.Assistant.Failure) -> Pinecone.Assistant.ContextModel
         }

@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import HTTP
 import HTTP_Router
 public import HTTP_Router_Interface
@@ -14,7 +15,9 @@ extension PineconeNexusContracts.API {
     @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Query: Query.Interface, Sendable {
         public protocol Interface {
-            func createStream(_ request: PineconeNexusContracts.API.Query.Request.Create) async throws(Pinecone.Nexus.Failure) -> HTTP.Stream<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure>
+            func createStream(
+                _ request: PineconeNexusContracts.API.Query.Request.Create
+            ) async throws(Pinecone.Nexus.Failure) -> Async.Sequence.Witness<Pinecone.Nexus.QueryStream, Pinecone.Nexus.Failure>
             func create(_ request: PineconeNexusContracts.API.Query.Request.Create) async throws(Pinecone.Nexus.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Pinecone.Nexus.Query>
         }
     }

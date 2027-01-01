@@ -1,5 +1,4 @@
-public import HTTP
-public import HTTP_Router_Interface
+public import Async_Sequence
 public import JSON
 public import Pinecone_Assistant_Types
 
@@ -32,7 +31,7 @@ extension Pinecone.Assistant.Path.Chat.Item.Chat.Completions {
         model: String? = nil,
         temperature: Double? = nil,
         filter: JSON? = nil
-    ) async throws(Pinecone.Assistant.Failure) -> HTTP.Stream<Pinecone.Assistant.StreamChatCompletionChunkModel, Pinecone.Assistant.Failure> {
+    ) async throws(Pinecone.Assistant.Failure) -> Async.Sequence.Witness<Pinecone.Assistant.StreamChatCompletionChunkModel, Pinecone.Assistant.Failure> {
         try await self.contract.chat.chat.completions.createStream(
             assistantName: self.assistantName,
             PineconeAssistantContracts.API.Chat.Chat.Completions.Request.Create(messages: messages, model: model, temperature: temperature, filter: filter)
