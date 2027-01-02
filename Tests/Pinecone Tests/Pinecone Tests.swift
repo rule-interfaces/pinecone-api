@@ -20,7 +20,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"upsertedCount":1}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"upsertedCount":1}"#))
             }
             let client = try Pinecone.client(at: Pinecone.origin(of: "movies-abc.svc.pinecone.io"), key: "key", over: network)
             _ = try await Pinecone.Index.Path(Pinecone.Index.API(over: client)).vectors.upsert.create(vectors: [.init(id: "a", values: [0.5])])
@@ -36,7 +36,7 @@
             #expect(request.headers[Pinecone.Key.field].map(\.text) == ["key"])
             #expect(request.headers[Pinecone.version.name].map(\.text) == ["2026-10"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"{"vectors":[{"id":"a","values":[0.5]}]}"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"{"vectors":[{"id":"a","values":[0.5]}]}"#)
         }
 
         @Test
@@ -45,7 +45,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return HTTP.Router.Response(status: .ok, headers: [], content: #"{"incompatible_indexes":[],"indexes":[]}"#.utf8.map(Byte.init(bitPattern:)))
+                return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: #"{"incompatible_indexes":[],"indexes":[]}"#))
             }
             let client = try Pinecone.client(at: Pinecone.origin(), token: "token", over: network)
             _ = try await Pinecone.Path(Pinecone.API(over: client)).indexes.list()
